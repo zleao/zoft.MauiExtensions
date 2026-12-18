@@ -55,6 +55,12 @@ public abstract partial class ZoftObservableValidator : ObservableValidator, IDi
 
     #endregion
 
+    /// <summary>
+    /// Called when this validator raises <see cref="INotifyDataErrorInfo.ErrorsChanged"/>.
+    /// </summary>
+    /// <param name="source">The object that raised the validation event.</param>
+    /// <param name="target">The validator receiving the notification.</param>
+    /// <param name="e">The event data identifying the property whose validation errors changed.</param>
     protected virtual void OnErrorsChanged(INotifyDataErrorInfo source, ZoftObservableValidator target, DataErrorsChangedEventArgs e) { }
 
     #region Busy Notification Management

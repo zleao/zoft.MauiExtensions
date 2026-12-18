@@ -4,6 +4,19 @@ All notable changes to this project should be documented in this file.
 
 The repository now uses tag-based package versioning. When publishing a release, keep the section header aligned with the Git tag so the publish workflow can inject the matching notes into the NuGet package metadata.
 
+## [Unreleased]
+
+### Changed
+
+- Updated Microsoft.Maui.Controls to 10.0.130 in the library and sample.
+- Updated the library's Microsoft.SourceLink.GitHub build dependency to 10.0.405 and the sample's CommunityToolkit.Maui dependency to 16.0.0.
+- Pinned the .NET SDK to 10.0.405 in both `global.json` files.
+- Added XML documentation for `WeakEventSubscription` and `ZoftObservableValidator.OnErrorsChanged`.
+
+### Fixed
+
+- On Windows, `ServiceHelper.Current` now uses `IPlatformApplication.Current?.Services` and returns `null` before the MAUI application is initialized.
+
 ## [6.1.0]
 
 ### Changed
