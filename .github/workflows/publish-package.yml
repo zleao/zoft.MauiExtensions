@@ -79,7 +79,7 @@ jobs:
 
       - name: Restore MAUI workloads
         shell: pwsh
-        run: dotnet workload restore $env:PROJECT_FILE --ignore-failed-sources --skip-manifest-update
+        run: dotnet workload restore $env:PROJECT_FILE --ignore-failed-sources
 
       - name: Restore package project
         shell: pwsh
@@ -87,7 +87,7 @@ jobs:
 
       - name: Build package
         shell: pwsh
-        run: dotnet build $env:PROJECT_FILE -c $env:BUILD_CONFIGURATION --no-restore --nologo
+        run: dotnet build $env:PROJECT_FILE -c $env:BUILD_CONFIGURATION --no-restore --nologo "-p:JavaSdkDirectory=$env:JAVA_HOME_21_X64"
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4

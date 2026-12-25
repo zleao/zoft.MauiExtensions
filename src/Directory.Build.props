@@ -12,7 +12,7 @@
 		<Product>$(AssemblyName) ($(TargetFramework))</Product>
 		<NeutralLanguage>en</NeutralLanguage>
 		<Description>
-			Extension library for .NET 10 MAUI. Built on top of CommunityToolkit.MVVM
+			Extension library for .NET MAUI 10 and 11. Built on top of CommunityToolkit.MVVM
 			Provides extra functionalities for ViewModels and Services, including:
 			- Translation markup extension
 			- Localization Service
@@ -21,7 +21,7 @@
 			- Base Model (ZoftObservableValidator) with support for 'ObservableValidator'
 			- WeakSubscriptions
 		</Description>
-		<PackageTags>net10 mvvm mvvmhelper maui zoft</PackageTags>
+		<PackageTags>net10 net11 mvvm mvvmhelper maui zoft</PackageTags>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 
 		<Platform>AnyCPU</Platform>

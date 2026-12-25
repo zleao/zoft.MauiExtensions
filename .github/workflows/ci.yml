@@ -48,7 +48,7 @@ jobs:
 
       - name: Restore MAUI workloads
         shell: pwsh
-        run: dotnet workload restore $env:PROJECT_FILE --ignore-failed-sources --skip-manifest-update
+        run: dotnet workload restore $env:PROJECT_FILE --ignore-failed-sources
 
       - name: Restore library
         shell: pwsh
@@ -56,7 +56,7 @@ jobs:
 
       - name: Build library
         shell: pwsh
-        run: dotnet build $env:PROJECT_FILE -c $env:BUILD_CONFIGURATION --no-restore --nologo
+        run: dotnet build $env:PROJECT_FILE -c $env:BUILD_CONFIGURATION --no-restore --nologo "-p:JavaSdkDirectory=$env:JAVA_HOME_21_X64"
 
       - name: Run solution test entry point
         shell: pwsh
@@ -93,4 +93,4 @@ jobs:
 
       - name: Build sample app
         shell: pwsh
-        run: dotnet build $env:SAMPLE_PROJECT_FILE -f net10.0-windows10.0.19041.0 -c $env:BUILD_CONFIGURATION --nologo
+        run: dotnet build $env:SAMPLE_PROJECT_FILE -f net11.0-windows10.0.19041.0 -c $env:BUILD_CONFIGURATION --nologo

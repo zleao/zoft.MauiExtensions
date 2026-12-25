@@ -4,6 +4,18 @@ All notable changes to this project should be documented in this file.
 
 The repository now uses tag-based package versioning. When publishing a release, keep the section header aligned with the Git tag so the publish workflow can inject the matching notes into the NuGet package metadata.
 
+## [6.2.0]
+
+### Added
+
+- Added .NET 11 assemblies for plain .NET, Android, iOS, Mac Catalyst and Windows with Microsoft.Maui.Controls 11.0.20. All .NET 10 targets remain available with Microsoft.Maui.Controls 10.0.130.
+- The .NET 11 targets support Android API 24+, iOS 15+, Mac Catalyst 17+ (macOS 14+) and Windows 10 version 1809+. The .NET 10 minimums are unchanged.
+
+### Changed
+
+- Moved the sample and its Windows and Android workflows to .NET 11. The sample uses CommunityToolkit.Maui 18.0.0 and the UIKit scene lifecycle on iOS and Mac Catalyst.
+- Pinned SDK 11.0.101 and workload set 11.0.101.2 for repository builds and updated the private Source Link build dependency.
+
 ## [6.1.1]
 
 ### Changed

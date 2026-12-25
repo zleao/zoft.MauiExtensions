@@ -10,7 +10,7 @@ From the repository root:
 
 ```powershell
 dotnet workload restore sample/zoft.MauiExtensions.Sample/zoft.MauiExtensions.Sample.csproj
-dotnet build sample/zoft.MauiExtensions.Sample/zoft.MauiExtensions.Sample.csproj -c Release -f net10.0-android
+dotnet build sample/zoft.MauiExtensions.Sample/zoft.MauiExtensions.Sample.csproj -c Release -f net11.0-android
 ```
 
 Launch a debug build on an emulator or physical device with your IDE to exercise the feature checks in the development guide. A successful build alone does not establish device behavior or store readiness. The project configures Release Android packaging as AAB.
@@ -19,7 +19,7 @@ Launch a debug build on an emulator or physical device with your IDE to exercise
 
 The workflow is manually triggered with `workflow_dispatch`; pushes and pull requests do not trigger it.
 
-1. A Windows runner installs the SDK and Android workload, restores dependencies, and reconstructs the keystore from a secret.
+1. A Windows runner installs the SDK, restores the project's MAUI workloads and dependencies, and reconstructs the keystore from a secret. The publish step uses the runner's JDK 21.
 2. It computes `ApplicationVersion` from the current year concatenated with the workflow run number, then publishes the signed Android output. `ApplicationDisplayVersion` stays at the project value.
 3. It uploads `*-Signed.aab` files as the `maui-android-aab` artifact with 30-day retention. Some step names still say APK; the configured artifact is AAB.
 4. A dependent job uses the `production` environment and uploads the AAB to Google Play's `internal` track with status `draft`. This is an external upload, not just a build. Any environment protection rules are configured in GitHub, outside this repository.

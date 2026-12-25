@@ -1,6 +1,8 @@
 # zoft.MauiExtensions
 
-Set of tools designed to be used in .NET 10 MAUI projects, including Views, ViewModels, Services, Extensions and more...
+Tools for .NET MAUI 10 and 11 projects, including viewmodels, localization services, markup extensions and weak subscriptions.
+
+The NuGet package includes plain .NET, Android, iOS, Mac Catalyst and Windows assemblies for both versions. The [sample app](sample/zoft.MauiExtensions.Sample) targets .NET 11.
 
 Nuget Package | Current Version
 --- | ---
